@@ -158,7 +158,7 @@ class _TrackTasksScreenState extends State<TrackTasksScreen>
     return Consumer<TaskController>(
       builder: (context, taskController, child) {
         if (taskController.isLoading) {
-          return const LoadingWidget(message: 'Carregando tasks...');
+          return const LoadingWidget(message: 'Carregando tarefas...');
         }
 
         final allTasks = taskController.tasks;
@@ -208,7 +208,7 @@ class _TrackTasksScreenState extends State<TrackTasksScreen>
           ),
           const SizedBox(height: AppDimensions.spacingLg),
           const Text(
-            'Nenhuma Task Criada',
+            'Nenhuma Tarefa Criada',
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
@@ -217,7 +217,7 @@ class _TrackTasksScreenState extends State<TrackTasksScreen>
           ),
           const SizedBox(height: AppDimensions.spacingMd),
           const Text(
-            'Ainda não há tasks criadas para esta campanha.\n\nVá para a aba "Criar Tasks" para começar a organizar o trabalho.',
+            'Ainda não há tarefas criadas para esta campanha.\n\nVá para a aba "Criar Tarefas" para começar a organizar o trabalho.',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 16,
@@ -268,7 +268,7 @@ class _TrackTasksScreenState extends State<TrackTasksScreen>
               children: [
                 Expanded(
                   child: _buildProgressItem(
-                    'Tasks',
+                    'Tarefas',
                     completedTasks,
                     totalTasks,
                     Icons.task_alt,
@@ -278,7 +278,7 @@ class _TrackTasksScreenState extends State<TrackTasksScreen>
                 const SizedBox(width: AppDimensions.spacingMd),
                 Expanded(
                   child: _buildProgressItem(
-                    'Microtasks',
+                    'Microtarefas',
                     completedMicrotasks,
                     totalMicrotasks,
                     Icons.checklist,
@@ -353,7 +353,7 @@ class _TrackTasksScreenState extends State<TrackTasksScreen>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text(
-          'Tasks da campanha',
+          'Tarefas da campanha',
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold,
@@ -402,7 +402,7 @@ class _TrackTasksScreenState extends State<TrackTasksScreen>
                 _buildPriorityChip(task.priority),
                 const SizedBox(width: AppDimensions.spacingSm),
                 Text(
-                  '${task.completedMicrotasks}/${task.microtaskCount} microtasks',
+                  '${task.completedMicrotasks}/${task.microtaskCount} microtarefas',
                   style: const TextStyle(
                     fontSize: 12,
                     color: AppColors.textSecondary,
@@ -419,7 +419,7 @@ class _TrackTasksScreenState extends State<TrackTasksScreen>
             const Padding(
               padding: EdgeInsets.all(AppDimensions.paddingMd),
               child: Text(
-                'Nenhuma microtask criada ainda',
+                'Nenhuma microtarefa criada ainda',
                 style: TextStyle(
                   color: AppColors.textSecondary,
                   fontStyle: FontStyle.italic,
@@ -617,7 +617,7 @@ class _TrackTasksScreenState extends State<TrackTasksScreen>
                   });
                 },
                 decoration: InputDecoration(
-                  hintText: 'Buscar tasks...',
+                  hintText: 'Buscar tarefas...',
                   prefixIcon: const Icon(Icons.search),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
@@ -725,7 +725,7 @@ class _TrackTasksScreenState extends State<TrackTasksScreen>
         await taskController.loadTasksWithFilters(eventId: widget.eventId);
       } else {
         _showInfoDialog(
-          'Nenhuma microtask foi atribuída. Verifique se há voluntários disponíveis e microtasks pendentes.',
+          'Nenhuma microtarefas foi atribuída. Verifique se há voluntários disponíveis e microtarefas pendentes.',
         );
       }
     } catch (e) {
@@ -768,7 +768,7 @@ class _TrackTasksScreenState extends State<TrackTasksScreen>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '$assignedCount microtask(s) foram atribuídas automaticamente.',
+              '$assignedCount microtarefas foram atribuídas automaticamente.',
             ),
             const SizedBox(height: 16),
             if (assignments.isNotEmpty) ...[
@@ -791,7 +791,7 @@ class _TrackTasksScreenState extends State<TrackTasksScreen>
               }),
               if (assignments.length > 3)
                 Text(
-                  '... e mais ${assignments.length - 3} microtask(s)',
+                  '... e mais ${assignments.length - 3} microtarefas(s)',
                   style: const TextStyle(
                     fontSize: 12,
                     fontStyle: FontStyle.italic,

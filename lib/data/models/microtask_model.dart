@@ -253,7 +253,7 @@ class MicrotaskModel {
     final errors = <String>[];
 
     if (taskId.isEmpty) {
-      errors.add('ID da task pai é obrigatório');
+      errors.add('ID da tarefa pai é obrigatório');
     }
 
     if (eventId.isEmpty) {
@@ -261,7 +261,7 @@ class MicrotaskModel {
     }
 
     if (title.isEmpty) {
-      errors.add('Título da microtask é obrigatório');
+      errors.add('Título da microtarefa é obrigatório');
     } else if (title.length < 3) {
       errors.add('Título deve ter pelo menos 3 caracteres');
     } else if (title.length > 100) {

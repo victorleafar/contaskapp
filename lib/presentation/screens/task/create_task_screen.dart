@@ -37,11 +37,11 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: const RoundedCustomAppBar(title: 'Criar Task'),
+      appBar: const RoundedCustomAppBar(title: 'Criar Tarefa'),
       body: Consumer2<AuthController, TaskController>(
         builder: (context, authController, taskController, child) {
           if (taskController.isLoading) {
-            return const LoadingWidget(message: 'Criando task...');
+            return const LoadingWidget(message: 'Criando tarefa...');
           }
 
           return SingleChildScrollView(
@@ -66,7 +66,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                               ),
                               const SizedBox(width: AppDimensions.spacingSm),
                               const Text(
-                                'Nova Task',
+                                'Nova Tarefa',
                                 style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
@@ -79,11 +79,11 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
 
                           CustomTextField(
                             controller: _titleController,
-                            label: 'Nome da Task',
+                            label: 'Nome da tarefa',
                             hint: 'Ex: Organização do Local',
                             validator: (value) {
                               if (value == null || value.trim().isEmpty) {
-                                return 'Nome da task é obrigatório';
+                                return 'Nome da tarefa é obrigatório';
                               }
                               if (value.trim().length < 3) {
                                 return 'Nome deve ter pelo menos 3 caracteres';
@@ -100,7 +100,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                           CustomTextField(
                             controller: _descriptionController,
                             label: 'Descrição',
-                            hint: 'Descreva o objetivo desta task...',
+                            hint: 'Descreva o objetivo desta tarefa...',
                             maxLines: 4,
                             validator: (value) {
                               if (value == null || value.trim().isEmpty) {
@@ -122,7 +122,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                           SizedBox(
                             width: double.infinity,
                             child: CustomButton(
-                              text: 'Criar Task',
+                              text: 'Criar Tarefa',
                               onPressed: () => _handleCreateTask(
                                 authController,
                                 taskController,
@@ -152,7 +152,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                               ),
                               const SizedBox(width: AppDimensions.spacingSm),
                               const Text(
-                                'Sobre Tasks',
+                                'Sobre tarefas',
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
@@ -163,8 +163,8 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                           ),
                           const SizedBox(height: AppDimensions.spacingSm),
                           const Text(
-                            'Tasks são organizadores de trabalho que agrupam microtasks relacionadas. '
-                            'Após criar uma task, você poderá adicionar microtasks específicas que '
+                            'Tarefas são organizadores de trabalho que agrupam microtarefas relacionadas. '
+                            'Após criar uma tarefa, você poderá adicionar microtarefas específicas que '
                             'podem ser atribuídas a múltiplos voluntários.',
                             style: TextStyle(
                               fontSize: 14,

@@ -187,8 +187,8 @@ class _AssignmentDialogState extends State<AssignmentDialog> {
           const SizedBox(height: AppDimensions.spacingMd),
           Text(
             _showOnlyCompatible
-                ? 'Nenhuma microtask compatível encontrada'
-                : 'Nenhuma microtask disponível',
+                ? 'Nenhuma microtarefa compatível encontrada'
+                : 'Nenhuma microtarefa disponível',
             style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
             textAlign: TextAlign.center,
           ),

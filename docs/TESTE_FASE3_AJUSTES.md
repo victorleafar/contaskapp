@@ -109,7 +109,7 @@ Aqui está a lista de tarefas para um agente de IA ou equipe de desenvolvimento,
 3. **Construir o MicrotaskAssignmentCard:**  
    * Crie um widget reutilizável para exibir cada microtask.  
    * O card deve mostrar:  
-     * Nome da microtask e da task pai.  
+     * Nome da microtarefa e da tarefa pai.  
      * Wrap de Chips para as requiredSkills, destacando com uma cor diferente as que o voluntário possui.  
      * Texto "Vagas: X de Y".  
      * Um ElevatedButton "Atribuir".  

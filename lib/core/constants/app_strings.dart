@@ -39,12 +39,12 @@ class AppStrings {
 
   // Tarefas
   static const String tasks = 'Tarefas';
-  static const String createTask = 'Criar Tarefa';
-  static const String createTasks = 'Criar Tasks';
+  static const String createTask = 'Criar tarefa';
+  static const String createTasks = 'Criar tarefas';
   static const String taskName = 'Nome da tarefa';
   static const String taskDescription = 'Descrição da tarefa';
   static const String microtasks = 'Microtarefas';
-  static const String createMicrotask = 'Criar Microtarefa';
+  static const String createMicrotask = 'Criar microtarefa';
   static const String microtaskName = 'Nome da microtarefa';
   static const String microtaskDescription = 'Descrição da microtarefa';
   static const String startDateTime = 'Data e hora inicial';
@@ -52,7 +52,7 @@ class AppStrings {
   static const String estimatedHours =
       'Duração estimada'; // Mantido para compatibilidade
   static const String actualHours = 'Horas realizadas';
-  static const String trackTasks = 'Acompanhar Tasks';
+  static const String trackTasks = 'Acompanhar tarefas';
 
   // Voluntários
   static const String volunteers = 'Voluntários';

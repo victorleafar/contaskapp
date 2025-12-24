@@ -131,15 +131,15 @@ Sistema onde usuários podem criar campanhas, gerenciar tarefas hierárquicas (T
 
 ### 8. Tela de Criação de Tasks
 - **Seção Criar Task:**
-  - Nome da task
+  - Nome da tarefa
   - Descrição
   - Prioridade (Alta/Média/Baixa)
   - Indicador de progresso
 
 ### 9. Tela de Criação de Microtasks
 - **Formulário:**
-  - Selecionar task pai
-  - Nome da microtask
+  - Selecionar tarefa pai
+  - Nome da microtarefa
   - Descrição detalhada
   - Habilidades necessárias
   - Recursos necessários

@@ -44,7 +44,7 @@ class TaskService {
       return task;
     } catch (e) {
       if (e is ValidationException) rethrow;
-      throw DatabaseException('Erro ao criar task: ${e.toString()}');
+      throw DatabaseException('Erro ao criar tarefa: ${e.toString()}');
     }
   }
 

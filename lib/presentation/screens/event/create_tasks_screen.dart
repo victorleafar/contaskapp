@@ -138,7 +138,7 @@ class _CreateTasksScreenState extends State<CreateTasksScreen> {
                   const Icon(Icons.task_alt, color: AppColors.primary),
                   const SizedBox(width: AppDimensions.spacingSm),
                   const Text(
-                    'Criar Task',
+                    'Criar Tarefa',
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -151,11 +151,11 @@ class _CreateTasksScreenState extends State<CreateTasksScreen> {
 
               CustomTextField(
                 controller: _taskTitleController,
-                label: 'Nome da Task',
+                label: 'Nome da tarefa',
                 hint: 'Ex: Organização do Local',
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return 'Nome da task é obrigatório';
+                    return 'Nome da tarefa é obrigatório';
                   }
                   if (value.trim().length < 3) {
                     return 'Nome deve ter pelo menos 3 caracteres';
@@ -172,7 +172,7 @@ class _CreateTasksScreenState extends State<CreateTasksScreen> {
               CustomTextField(
                 controller: _taskDescriptionController,
                 label: 'Descrição',
-                hint: 'Descreva o objetivo desta task...',
+                hint: 'Descreva o objetivo desta tarefa...',
                 maxLines: 3,
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
@@ -198,7 +198,7 @@ class _CreateTasksScreenState extends State<CreateTasksScreen> {
               SizedBox(
                 width: double.infinity,
                 child: CustomButton(
-                  text: 'Criar Task',
+                  text: 'Criar Tarefa',
                   onPressed: () =>
                       _handleCreateTask(authController, taskController),
                   isLoading: taskController.isLoading,
@@ -231,7 +231,7 @@ class _CreateTasksScreenState extends State<CreateTasksScreen> {
                   const Icon(Icons.checklist, color: AppColors.secondary),
                   const SizedBox(width: AppDimensions.spacingSm),
                   const Text(
-                    'Criar Microtask',
+                    'Criar Microtarefa',
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -249,11 +249,11 @@ class _CreateTasksScreenState extends State<CreateTasksScreen> {
 
               CustomTextField(
                 controller: _microtaskTitleController,
-                label: 'Nome da Microtask',
+                label: 'Nome da Microtarefa',
                 hint: 'Ex: Montagem de Palco',
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return 'Nome da microtask é obrigatório';
+                    return 'Nome da microtarefa é obrigatório';
                   }
                   if (value.trim().length < 3) {
                     return 'Nome deve ter pelo menos 3 caracteres';
@@ -411,7 +411,7 @@ class _CreateTasksScreenState extends State<CreateTasksScreen> {
               SizedBox(
                 width: double.infinity,
                 child: CustomButton(
-                  text: 'Criar Microtask',
+                  text: 'Criar Microtarefa',
                   onPressed: _selectedTaskId != null
                       ? () => _handleCreateMicrotask(
                           authController,
@@ -433,7 +433,7 @@ class _CreateTasksScreenState extends State<CreateTasksScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text(
-          'Task Pai',
+          'Tarefa Pai',
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w500,
@@ -460,7 +460,7 @@ class _CreateTasksScreenState extends State<CreateTasksScreen> {
           DropdownButtonFormField<String>(
             value: _selectedTaskId,
             decoration: const InputDecoration(
-              hintText: 'Selecione uma task',
+              hintText: 'Selecione uma tarefa',
               border: OutlineInputBorder(),
             ),
             items: tasks.map((task) {
@@ -476,7 +476,7 @@ class _CreateTasksScreenState extends State<CreateTasksScreen> {
             },
             validator: (value) {
               if (value == null || value.isEmpty) {
-                return 'Selecione uma task pai';
+                return 'Selecione uma tarefa pai';
               }
               return null;
             },

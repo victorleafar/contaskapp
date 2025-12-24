@@ -1,9 +1,6 @@
 ## **PRD: Atribuição Automática de Voluntários**
 
 | Recurso: | Atribuição Automática de Voluntários para Microtasks | Status: | **IMPLEMENTADO** |
-| :---- | :---- | :---- | :---- |
-| **Autor:** | Gemini AI | **Data:** | 19 de julho de 2025 |
-| **Implementado em:** | Janeiro de 2025 | **Versão:** | 1.0 |
 
 ### **1\. Resumo e Objetivo**
 

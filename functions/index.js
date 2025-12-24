@@ -233,7 +233,7 @@ async function propagateToParentTask(taskId) {
         .get();
 
     if (microtasksSnapshot.empty) {
-      logger.warn(`Nenhuma microtask encontrada para task: ${taskId}`);
+      logger.warn(`Nenhuma microtarefa encontrada para task: ${taskId}`);
       return;
     }
 
@@ -371,7 +371,7 @@ exports.autoAssignVolunteers = onCall(async (request) => {
     if (microtasksSnapshot.empty) {
       return {
         success: true,
-        message: "Nenhuma microtask pendente encontrada",
+        message: "Nenhuma microtarefa pendente encontrada",
         assignedCount: 0,
       };
     }

@@ -49,7 +49,7 @@ class TaskRepository {
       );
     } catch (e) {
       if (e is AppException) rethrow;
-      throw RepositoryException('Erro ao criar task: ${e.toString()}');
+      throw RepositoryException('Erro ao criar tarefa: ${e.toString()}');
     }
   }
 
@@ -57,13 +57,13 @@ class TaskRepository {
   Future<TaskModel?> getTaskById(String taskId) async {
     try {
       if (taskId.isEmpty) {
-        throw ValidationException('ID da task é obrigatório');
+        throw ValidationException('ID da tarefa é obrigatório');
       }
 
       return await _taskService.getTaskById(taskId);
     } catch (e) {
       if (e is AppException) rethrow;
-      throw RepositoryException('Erro ao buscar task: ${e.toString()}');
+      throw RepositoryException('Erro ao buscar tarefa: ${e.toString()}');
     }
   }
 
@@ -78,7 +78,7 @@ class TaskRepository {
     } catch (e) {
       if (e is AppException) rethrow;
       throw RepositoryException(
-        'Erro ao buscar tasks da campanha: ${e.toString()}',
+        'Erro ao buscar tarefas da campanha: ${e.toString()}',
       );
     }
   }
@@ -94,7 +94,7 @@ class TaskRepository {
     } catch (e) {
       if (e is AppException) rethrow;
       throw RepositoryException(
-        'Erro ao buscar tasks do usuário: ${e.toString()}',
+        'Erro ao buscar tarefas do usuário: ${e.toString()}',
       );
     }
   }
@@ -113,7 +113,7 @@ class TaskRepository {
     } catch (e) {
       if (e is AppException) rethrow;
       throw RepositoryException(
-        'Erro ao buscar tasks por status: ${e.toString()}',
+        'Erro ao buscar tarefas por status: ${e.toString()}',
       );
     }
   }
@@ -132,7 +132,7 @@ class TaskRepository {
     } catch (e) {
       if (e is AppException) rethrow;
       throw RepositoryException(
-        'Erro ao buscar tasks por prioridade: ${e.toString()}',
+        'Erro ao buscar tarefas por prioridade: ${e.toString()}',
       );
     }
   }
@@ -141,13 +141,13 @@ class TaskRepository {
   Future<TaskModel> updateTask(TaskModel task) async {
     try {
       if (task.id.isEmpty) {
-        throw ValidationException('ID da task é obrigatório para atualização');
+        throw ValidationException('ID da tarefa é obrigatório para atualização');
       }
 
       return await _taskService.updateTask(task);
     } catch (e) {
       if (e is AppException) rethrow;
-      throw RepositoryException('Erro ao atualizar task: ${e.toString()}');
+      throw RepositoryException('Erro ao atualizar tarefa: ${e.toString()}');
     }
   }
 
@@ -155,14 +155,14 @@ class TaskRepository {
   Future<TaskModel> updateTaskStatus(String taskId, TaskStatus status) async {
     try {
       if (taskId.isEmpty) {
-        throw ValidationException('ID da task é obrigatório');
+        throw ValidationException('ID da tarefa é obrigatório');
       }
 
       return await _taskService.updateTaskStatus(taskId, status);
     } catch (e) {
       if (e is AppException) rethrow;
       throw RepositoryException(
-        'Erro ao atualizar status da task: ${e.toString()}',
+        'Erro ao atualizar status da tarefa: ${e.toString()}',
       );
     }
   }
@@ -175,7 +175,7 @@ class TaskRepository {
   }) async {
     try {
       if (taskId.isEmpty) {
-        throw ValidationException('ID da task é obrigatório');
+        throw ValidationException('ID da tarefa é obrigatório');
       }
 
       if (microtaskCount < 0) {
@@ -202,7 +202,7 @@ class TaskRepository {
     } catch (e) {
       if (e is AppException) rethrow;
       throw RepositoryException(
-        'Erro ao atualizar contadores da task: ${e.toString()}',
+        'Erro ao atualizar contadores da tarefa: ${e.toString()}',
       );
     }
   }
@@ -211,7 +211,7 @@ class TaskRepository {
   Future<TaskModel> incrementMicrotaskCount(String taskId) async {
     try {
       if (taskId.isEmpty) {
-        throw ValidationException('ID da task é obrigatório');
+        throw ValidationException('ID da tarefa é obrigatório');
       }
 
       return await _taskService.incrementMicrotaskCount(taskId);
@@ -227,7 +227,7 @@ class TaskRepository {
   Future<TaskModel> decrementMicrotaskCount(String taskId) async {
     try {
       if (taskId.isEmpty) {
-        throw ValidationException('ID da task é obrigatório');
+        throw ValidationException('ID da tarefa é obrigatório');
       }
 
       return await _taskService.decrementMicrotaskCount(taskId);
@@ -243,7 +243,7 @@ class TaskRepository {
   Future<TaskModel> incrementCompletedMicrotasks(String taskId) async {
     try {
       if (taskId.isEmpty) {
-        throw ValidationException('ID da task é obrigatório');
+        throw ValidationException('ID da tarefa é obrigatório');
       }
 
       return await _taskService.incrementCompletedMicrotasks(taskId);
@@ -259,7 +259,7 @@ class TaskRepository {
   Future<TaskModel> decrementCompletedMicrotasks(String taskId) async {
     try {
       if (taskId.isEmpty) {
-        throw ValidationException('ID da task é obrigatório');
+        throw ValidationException('ID da tarefa é obrigatório');
       }
 
       return await _taskService.decrementCompletedMicrotasks(taskId);
@@ -275,13 +275,13 @@ class TaskRepository {
   Future<void> deleteTask(String taskId) async {
     try {
       if (taskId.isEmpty) {
-        throw ValidationException('ID da task é obrigatório');
+        throw ValidationException('ID da tarefa é obrigatório');
       }
 
       await _taskService.deleteTask(taskId);
     } catch (e) {
       if (e is AppException) rethrow;
-      throw RepositoryException('Erro ao deletar task: ${e.toString()}');
+      throw RepositoryException('Erro ao deletar tarefa: ${e.toString()}');
     }
   }
 
@@ -296,7 +296,7 @@ class TaskRepository {
     } catch (e) {
       if (e is AppException) rethrow;
       throw RepositoryException(
-        'Erro ao deletar tasks da campanha: ${e.toString()}',
+        'Erro ao deletar tarefas da campanha: ${e.toString()}',
       );
     }
   }
@@ -304,7 +304,7 @@ class TaskRepository {
   /// Stream para escutar mudanças em uma task
   Stream<TaskModel?> watchTask(String taskId) {
     if (taskId.isEmpty) {
-      throw ValidationException('ID da task é obrigatório');
+      throw ValidationException('ID da tarefa é obrigatório');
     }
 
     return _taskService.watchTask(taskId);
@@ -340,7 +340,7 @@ class TaskRepository {
     } catch (e) {
       if (e is AppException) rethrow;
       throw RepositoryException(
-        'Erro ao buscar tasks com filtros: ${e.toString()}',
+        'Erro ao buscar tarefas com filtros: ${e.toString()}',
       );
     }
   }

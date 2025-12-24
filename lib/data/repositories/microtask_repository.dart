@@ -82,7 +82,7 @@ class MicrotaskRepository {
       );
     } catch (e) {
       if (e is AppException) rethrow;
-      throw RepositoryException('Erro ao criar microtask: ${e.toString()}');
+      throw RepositoryException('Erro ao criar microtarefa: ${e.toString()}');
     }
   }
 
@@ -104,14 +104,14 @@ class MicrotaskRepository {
   Future<List<MicrotaskModel>> getMicrotasksByTaskId(String taskId) async {
     try {
       if (taskId.isEmpty) {
-        throw ValidationException('ID da task é obrigatório');
+        throw ValidationException('ID da tarefa é obrigatório');
       }
 
       return await _microtaskService.getMicrotasksByTaskId(taskId);
     } catch (e) {
       if (e is AppException) rethrow;
       throw RepositoryException(
-        'Erro ao buscar microtasks da task: ${e.toString()}',
+        'Erro ao buscar microtasks da tarefa: ${e.toString()}',
       );
     }
   }
@@ -442,18 +442,18 @@ class MicrotaskRepository {
     }
   }
 
-  /// Deleta todas as microtasks de uma task
+  /// Deleta todas as microtasks de uma tarefa
   Future<void> deleteMicrotasksByTaskId(String taskId) async {
     try {
       if (taskId.isEmpty) {
-        throw ValidationException('ID da task é obrigatório');
+        throw ValidationException('ID da tarefa é obrigatório');
       }
 
       await _microtaskService.deleteMicrotasksByTaskId(taskId);
     } catch (e) {
       if (e is AppException) rethrow;
       throw RepositoryException(
-        'Erro ao deletar microtasks da task: ${e.toString()}',
+        'Erro ao deletar microtasks da tarefa: ${e.toString()}',
       );
     }
   }
@@ -467,10 +467,10 @@ class MicrotaskRepository {
     return _microtaskService.watchMicrotask(microtaskId);
   }
 
-  /// Stream para escutar mudanças nas microtasks de uma task
+  /// Stream para escutar mudanças nas microtasks de uma tarefa
   Stream<List<MicrotaskModel>> watchMicrotasksByTaskId(String taskId) {
     if (taskId.isEmpty) {
-      throw ValidationException('ID da task é obrigatório');
+      throw ValidationException('ID da tarefa é obrigatório');
     }
 
     return _microtaskService.watchMicrotasksByTaskId(taskId);

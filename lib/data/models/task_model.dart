@@ -187,7 +187,7 @@ class TaskModel {
     }
 
     if (title.isEmpty) {
-      errors.add('Título da task é obrigatório');
+      errors.add('Título da tarefa é obrigatório');
     } else if (title.length < 3) {
       errors.add('Título deve ter pelo menos 3 caracteres');
     } else if (title.length > 100) {
@@ -195,13 +195,13 @@ class TaskModel {
     }
 
     if (description.isEmpty) {
-      errors.add('Descrição da task é obrigatória');
+      errors.add('Descrição da tarefa é obrigatória');
     } else if (description.length > 500) {
       errors.add('Descrição deve ter no máximo 500 caracteres');
     }
 
     if (createdBy.isEmpty) {
-      errors.add('Criador da task é obrigatório');
+      errors.add('Criador da tarefa é obrigatório');
     }
 
     if (microtaskCount < 0) {

@@ -38,7 +38,7 @@ class UserMicrotaskRepository {
     } catch (e) {
       if (e is AppException) rethrow;
       throw RepositoryException(
-        'Erro ao buscar microtasks do usuário na campanha: ${e.toString()}',
+        'Erro ao buscar microtarefa do usuário na campanha: ${e.toString()}',
       );
     }
   }
@@ -64,7 +64,7 @@ class UserMicrotaskRepository {
     } catch (e) {
       if (e is AppException) rethrow;
       throw RepositoryException(
-        'Erro ao criar stream de microtasks do usuário: ${e.toString()}',
+        'Erro ao criar stream de microtarefa do usuário: ${e.toString()}',
       );
     }
   }
@@ -82,7 +82,7 @@ class UserMicrotaskRepository {
     } catch (e) {
       if (e is AppException) rethrow;
       throw RepositoryException(
-        'Erro ao buscar microtasks do usuário: ${e.toString()}',
+        'Erro ao buscar microtarefa do usuário: ${e.toString()}',
       );
     }
   }
@@ -97,7 +97,7 @@ class UserMicrotaskRepository {
         throw ValidationException('ID do usuário é obrigatório');
       }
       if (microtaskId.isEmpty) {
-        throw ValidationException('ID da microtask é obrigatório');
+        throw ValidationException('ID da microtarefa é obrigatório');
       }
 
       return await _assignmentService.getUserMicrotaskStatus(
@@ -107,7 +107,7 @@ class UserMicrotaskRepository {
     } catch (e) {
       if (e is AppException) rethrow;
       throw RepositoryException(
-        'Erro ao buscar status do usuário na microtask: ${e.toString()}',
+        'Erro ao buscar status do usuário na microtarefa: ${e.toString()}',
       );
     }
   }
@@ -126,7 +126,7 @@ class UserMicrotaskRepository {
         throw ValidationException('ID do usuário é obrigatório');
       }
       if (microtaskId.isEmpty) {
-        throw ValidationException('ID da microtask é obrigatório');
+        throw ValidationException('ID da microtarefa é obrigatório');
       }
 
       // Valida transições de status conforme RN-03.3 e RN-03.4 (apenas progressão)
@@ -160,7 +160,7 @@ class UserMicrotaskRepository {
         throw ValidationException('ID do usuário é obrigatório');
       }
       if (microtaskId.isEmpty) {
-        throw ValidationException('ID da microtask é obrigatório');
+        throw ValidationException('ID da microtarefa é obrigatório');
       }
 
       // Converte o enum para string
@@ -200,7 +200,7 @@ class UserMicrotaskRepository {
   ) async {
     try {
       if (microtaskId.isEmpty) {
-        throw ValidationException('ID da microtask é obrigatório');
+        throw ValidationException('ID da microtarefa é obrigatório');
       }
 
       return await _assignmentService.getUserMicrotasksByMicrotaskId(
@@ -209,7 +209,7 @@ class UserMicrotaskRepository {
     } catch (e) {
       if (e is AppException) rethrow;
       throw RepositoryException(
-        'Erro ao buscar relações usuário-microtask: ${e.toString()}',
+        'Erro ao buscar relações usuário-microtarefa: ${e.toString()}',
       );
     }
   }

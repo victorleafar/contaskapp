@@ -124,7 +124,7 @@ class _AgendaScreenState extends State<AgendaScreen>
           Icon(Icons.assignment_outlined, size: 64, color: Colors.grey[400]),
           const SizedBox(height: AppDimensions.spacingLg),
           Text(
-            'Nenhuma microtask atribuída',
+            'Nenhuma microtarefa atribuída',
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w500,
@@ -133,7 +133,7 @@ class _AgendaScreenState extends State<AgendaScreen>
           ),
           const SizedBox(height: AppDimensions.spacingMd),
           Text(
-            'Você ainda não possui microtasks\natribuídas nesta campanha.',
+            'Você ainda não possui microtarefas\natribuídas nesta campanha.',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 14, color: Colors.grey[500]),
           ),

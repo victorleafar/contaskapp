@@ -62,7 +62,7 @@ class MicrotaskService {
       return microtask;
     } catch (e) {
       if (e is ValidationException) rethrow;
-      throw DatabaseException('Erro ao criar microtask: ${e.toString()}');
+      throw DatabaseException('Erro ao criar microtarefa: ${e.toString()}');
     }
   }
 
@@ -92,7 +92,7 @@ class MicrotaskService {
           .toList();
     } catch (e) {
       throw DatabaseException(
-        'Erro ao buscar microtasks da task: ${e.toString()}',
+        'Erro ao buscar microtasks da tarefa: ${e.toString()}',
       );
     }
   }
@@ -339,7 +339,7 @@ class MicrotaskService {
       await batch.commit();
     } catch (e) {
       throw DatabaseException(
-        'Erro ao deletar microtasks da task: ${e.toString()}',
+        'Erro ao deletar microtasks da tarefa: ${e.toString()}',
       );
     }
   }

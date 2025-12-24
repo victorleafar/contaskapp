@@ -70,13 +70,13 @@ class CloudFunctionsService {
       return data['success'] == true;
     } on FirebaseFunctionsException catch (e) {
       throw NetworkException(
-        e.message ?? 'Erro ao atualizar status da task',
+        e.message ?? 'Erro ao atualizar status da tarefa',
         code: e.code,
         originalException: e,
       );
     } catch (e) {
       throw NetworkException(
-        'Erro inesperado ao atualizar status da task: $e',
+        'Erro inesperado ao atualizar status da tarefa: $e',
         originalException: e,
       );
     }
@@ -98,17 +98,17 @@ class CloudFunctionsService {
       if (data['success'] == true) {
         return TaskStatistics.fromMap(data['statistics']);
       } else {
-        throw NetworkException('Falha ao obter estatísticas da task');
+        throw NetworkException('Falha ao obter estatísticas da tarefa');
       }
     } on FirebaseFunctionsException catch (e) {
       throw NetworkException(
-        e.message ?? 'Erro ao obter estatísticas da task',
+        e.message ?? 'Erro ao obter estatísticas da tarefa',
         code: e.code,
         originalException: e,
       );
     } catch (e) {
       throw NetworkException(
-        'Erro inesperado ao obter estatísticas da task: $e',
+        'Erro inesperado ao obter estatísticas da tarefa: $e',
         originalException: e,
       );
     }

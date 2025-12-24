@@ -560,7 +560,7 @@ class _ManageVolunteersScreenState extends State<ManageVolunteersScreen> with Au
               subtitle: Text(
                 availableMicrotasksCount > 0
                     ? '$availableMicrotasksCount microtasks disponíveis'
-                    : 'Nenhuma microtask disponível',
+                    : 'Nenhuma microtarefa disponível',
               ),
               enabled: availableMicrotasksCount > 0,
               onTap: availableMicrotasksCount > 0

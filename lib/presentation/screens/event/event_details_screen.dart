@@ -298,7 +298,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen>
       const Tab(icon: Icon(Icons.info_outline), text: 'Campanha'),
       if (isVolunteer) const Tab(icon: Icon(Icons.assignment), text: 'Agenda'),
       if (isManager) const Tab(icon: Icon(Icons.people), text: 'Voluntários'),
-      const Tab(icon: Icon(Icons.track_changes), text: 'Tasks'),
+      const Tab(icon: Icon(Icons.track_changes), text: 'Tarefas'),
     ];
 
     return Container(
@@ -534,7 +534,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen>
                   children: [
                     Expanded(
                       child: _buildStatItem(
-                        'Tasks',
+                        'Tarefas',
                         tasks.length.toString(),
                         Icons.task_alt,
                       ),
@@ -542,7 +542,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen>
                     const SizedBox(width: AppDimensions.spacingMd),
                     Expanded(
                       child: _buildStatItem(
-                        'Microtasks',
+                        'Microtarefas',
                         '$completedMicrotasks/$totalMicrotasks',
                         Icons.checklist,
                       ),
@@ -784,8 +784,8 @@ class _EventDetailsScreenState extends State<EventDetailsScreen>
           children: [
             ListTile(
               leading: const Icon(Icons.task_alt, color: AppColors.primary),
-              title: const Text('Nova Task'),
-              subtitle: const Text('Criar uma nova task organizadora'),
+              title: const Text('Nova Tarefa'),
+              subtitle: const Text('Criar uma nova tarefa organizadora'),
               onTap: () {
                 Navigator.of(context).pop();
                 _navigateToCreateTask();
@@ -797,8 +797,8 @@ class _EventDetailsScreenState extends State<EventDetailsScreen>
                   Icons.checklist,
                   color: AppColors.secondary,
                 ),
-                title: const Text('Nova Microtask'),
-                subtitle: const Text('Criar uma microtask dentro de uma task'),
+                title: const Text('Nova Microtarefa'),
+                subtitle: const Text('Criar uma microtarefa dentro de uma tarefa'),
                 onTap: () {
                   Navigator.of(context).pop();
                   _navigateToCreateMicrotask();
@@ -808,10 +808,10 @@ class _EventDetailsScreenState extends State<EventDetailsScreen>
               ListTile(
                 leading: Icon(Icons.checklist, color: Colors.grey[400]),
                 title: Text(
-                  'Nova Microtask',
+                  'Nova Microtarefa',
                   style: TextStyle(color: Colors.grey[600]),
                 ),
-                subtitle: const Text('É preciso criar uma task primeiro'),
+                subtitle: const Text('É preciso criar uma tarefa primeiro'),
                 enabled: false,
               ),
           ],

@@ -91,7 +91,7 @@ class TaskController extends ChangeNotifier {
     } on AppException catch (e) {
       _setError(e.message);
     } catch (e) {
-      _setError('Erro inesperado ao carregar tasks');
+      _setError('Erro inesperado ao carregar tarefas');
     } finally {
       _setLoading(false);
     }
@@ -127,7 +127,7 @@ class TaskController extends ChangeNotifier {
     } on AppException catch (e) {
       _setError(e.message);
     } catch (e) {
-      _setError('Erro inesperado ao carregar tasks com filtros');
+      _setError('Erro inesperado ao carregar tarefas com filtros');
     } finally {
       _setLoading(false);
     }
@@ -162,7 +162,7 @@ class TaskController extends ChangeNotifier {
       _setError(e.message);
       return false;
     } catch (e) {
-      _setError('Erro inesperado ao criar task');
+      _setError('Erro inesperado ao criar tarefa');
       return false;
     } finally {
       _setLoading(false);
@@ -225,7 +225,7 @@ class TaskController extends ChangeNotifier {
       _setError(e.message);
       return false;
     } catch (e) {
-      _setError('Erro inesperado ao criar microtask');
+      _setError('Erro inesperado ao criar microtarefa');
       return false;
     } finally {
       _setLoading(false);

@@ -10,8 +10,8 @@ class EmptyMicrotasksWidget extends StatelessWidget {
 
   const EmptyMicrotasksWidget({
     super.key,
-    this.title = 'Nenhuma microtask disponível',
-    this.message = 'Não há microtasks disponíveis para atribuição no momento.',
+    this.title = 'Nenhuma microtarefa disponível',
+    this.message = 'Não há microtarefas disponíveis para atribuição no momento.',
     this.icon = Icons.assignment_outlined,
   });
 

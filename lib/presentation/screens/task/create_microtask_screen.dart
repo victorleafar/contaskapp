@@ -91,18 +91,18 @@ class _CreateMicrotaskScreenState extends State<CreateMicrotaskScreen> {
     if (_event == null) {
       return const Scaffold(
         backgroundColor: AppColors.background,
-        appBar: CustomAppBar(title: 'Criar Microtask'),
+        appBar: CustomAppBar(title: 'Criar Microtarefa'),
         body: Center(child: Text('Erro ao carregar event')),
       );
     }
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: const RoundedCustomAppBar(title: 'Criar Microtask'),
+      appBar: const RoundedCustomAppBar(title: 'Criar Microtarefa'),
       body: Consumer2<AuthController, TaskController>(
         builder: (context, authController, taskController, child) {
           if (taskController.isLoading) {
-            return const LoadingWidget(message: 'Criando microtask...');
+            return const LoadingWidget(message: 'Criando microtarefa...');
           }
 
           final tasks = taskController.tasks;
@@ -129,7 +129,7 @@ class _CreateMicrotaskScreenState extends State<CreateMicrotaskScreen> {
                               ),
                               const SizedBox(width: AppDimensions.spacingSm),
                               const Text(
-                                'Nova Microtask',
+                                'Nova Microtarefa',
                                 style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
@@ -147,11 +147,11 @@ class _CreateMicrotaskScreenState extends State<CreateMicrotaskScreen> {
 
                           CustomTextField(
                             controller: _titleController,
-                            label: 'Nome da Microtask',
+                            label: 'Nome da Microtarefa',
                             hint: 'Ex: Montagem de Palco',
                             validator: (value) {
                               if (value == null || value.trim().isEmpty) {
-                                return 'Nome da microtask é obrigatório';
+                                return 'Nome da microtarefa é obrigatório';
                               }
                               if (value.trim().length < 3) {
                                 return 'Nome deve ter pelo menos 3 caracteres';
@@ -313,7 +313,7 @@ class _CreateMicrotaskScreenState extends State<CreateMicrotaskScreen> {
                           SizedBox(
                             width: double.infinity,
                             child: CustomButton(
-                              text: 'Criar Microtask',
+                              text: 'Criar Microtarefa',
                               onPressed: _selectedTaskId != null
                                   ? () => _handleCreateMicrotask(
                                       authController,
@@ -341,7 +341,7 @@ class _CreateMicrotaskScreenState extends State<CreateMicrotaskScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text(
-          'Task Pai',
+          'Tarefa Pai',
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w500,
@@ -368,7 +368,7 @@ class _CreateMicrotaskScreenState extends State<CreateMicrotaskScreen> {
           DropdownButtonFormField<String>(
             value: _selectedTaskId,
             decoration: const InputDecoration(
-              hintText: 'Selecione uma task',
+              hintText: 'Selecione uma tarefa',
               border: OutlineInputBorder(),
             ),
             items: tasks.map((task) {
@@ -384,7 +384,7 @@ class _CreateMicrotaskScreenState extends State<CreateMicrotaskScreen> {
             },
             validator: (value) {
               if (value == null || value.isEmpty) {
-                return 'Selecione uma task pai';
+                return 'Selecione uma tarefa pai';
               }
               return null;
             },
